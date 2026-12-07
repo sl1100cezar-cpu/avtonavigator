@@ -1,55 +1,26 @@
-import { Search, MapPin, Plus, Heart, MessageCircle, UserRound, CarFront, House, Smartphone, BriefcaseBusiness, Wrench, Armchair, Shirt, Baby, Ellipsis, Compass, ArrowRight } from "lucide-react";
-
-const categories = [
-  { name: "Автомобили", icon: CarFront },
-  { name: "Недвижимость", icon: House },
-  { name: "Электроника", icon: Smartphone },
-  { name: "Работа", icon: BriefcaseBusiness },
-  { name: "Услуги", icon: Wrench },
-  { name: "Для дома", icon: Armchair },
-  { name: "Одежда", icon: Shirt },
-  { name: "Детям", icon: Baby },
-  { name: "Другое", icon: Ellipsis }
-];
+"use client";
+import { useMemo, useState } from "react";
+import { Search, MapPin, Plus, Heart, UserRound, CarFront, Compass, ArrowRight, Gauge, Fuel, CalendarDays, SlidersHorizontal } from "lucide-react";
 
 const ads = [
-  { title: "Lada Vesta, 2021", price: "950 000 ₽", place: "Москва", category: "Автомобили", image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=900&q=85" },
-  { title: "2-комнатная квартира", price: "8 500 000 ₽", place: "Казань", category: "Недвижимость", image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900&q=85" },
-  { title: "Смартфон, отличное состояние", price: "45 000 ₽", place: "Санкт-Петербург", category: "Электроника", image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=900&q=85" },
-  { title: "Угловой диван", price: "32 000 ₽", place: "Екатеринбург", category: "Для дома", image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=85" }
+ {id:1,title:"BMW 5 серии, 2021",price:4250000,place:"Москва",year:2021,km:"48 000",fuel:"Бензин",image:"https://images.unsplash.com/photo-1555215695-3004980ad54e?w=900&q=85"},
+ {id:2,title:"Mercedes-Benz E-Класс, 2020",price:3890000,place:"Санкт-Петербург",year:2020,km:"62 000",fuel:"Дизель",image:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=900&q=85"},
+ {id:3,title:"Porsche 911 Carrera, 2019",price:12900000,place:"Казань",year:2019,km:"27 000",fuel:"Бензин",image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&q=85"},
+ {id:4,title:"Audi Q7, 2022",price:6700000,place:"Екатеринбург",year:2022,km:"35 000",fuel:"Дизель",image:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=900&q=85"},
+ {id:5,title:"Toyota Camry, 2021",price:2950000,place:"Москва",year:2021,km:"55 000",fuel:"Бензин",image:"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=900&q=85"},
+ {id:6,title:"Range Rover Sport, 2020",price:8150000,place:"Новосибирск",year:2020,km:"41 000",fuel:"Дизель",image:"https://images.unsplash.com/photo-1607853202273-797f1c22a38e?w=900&q=85"}
 ];
-
+const rub=(n:number)=>new Intl.NumberFormat("ru-RU").format(n)+" ₽";
 export default function Home() {
-  return (
-    <main>
-      <header className="topbar">
-        <a className="brand" href="#"><span className="brand-mark"><Compass size={23}/></span><span>АвтоНавигатор<small>Объявления по всей России</small></span></a>
-        <nav><a href="#categories">Категории</a><a href="#ads">Объявления</a><a href="#about">О проекте</a></nav>
-        <div className="header-actions"><button className="icon-button" aria-label="Избранное"><Heart/></button><button className="icon-button" aria-label="Сообщения"><MessageCircle/></button><button className="profile"><UserRound size={17}/> Войти</button><button className="post-button"><Plus size={18}/> Разместить объявление</button></div>
-      </header>
-
-      <section className="hero">
-        <div className="hero-copy"><span className="eyebrow">ПРОСТО. УДОБНО. ПО ВСЕЙ РОССИИ.</span><h1>Найдите то,<br/>что ищете</h1><p>Покупайте, продавайте и находите услуги<br className="desktop"/> в одном месте.</p></div>
-        <div className="search-panel">
-          <label><Search size={20}/><input placeholder="Что хотите найти? Например, автомобиль"/></label>
-          <label><MapPin size={20}/><input placeholder="Город или регион" defaultValue="Вся Россия"/></label>
-          <button>Найти объявления <ArrowRight size={18}/></button>
-        </div>
-        <div className="hero-note">Тысячи возможностей — рядом и по всей стране</div>
-      </section>
-
-      <section className="section" id="categories">
-        <div className="section-heading"><div><span className="eyebrow">НАВИГАЦИЯ ПО САЙТУ</span><h2>Популярные категории</h2></div><a href="#categories">Все категории <ArrowRight size={16}/></a></div>
-        <div className="category-grid">{categories.map(({name, icon: Icon}) => <a className="category-card" href="#ads" key={name}><span><Icon size={25}/></span><b>{name}</b></a>)}</div>
-      </section>
-
-      <section className="section ads-section" id="ads">
-        <div className="section-heading"><div><span className="eyebrow">СЕЙЧАС НА ПЛОЩАДКЕ</span><h2>Свежие объявления</h2></div><a href="#ads">Смотреть все <ArrowRight size={16}/></a></div>
-        <div className="ads-grid">{ads.map((ad) => <article className="ad-card" key={ad.title}><div className="ad-image"><img src={ad.image} alt={ad.title}/><button aria-label="В избранное"><Heart size={19}/></button></div><div className="ad-info"><span className="ad-category">{ad.category}</span><h3>{ad.title}</h3><strong>{ad.price}</strong><p><MapPin size={14}/>{ad.place}</p></div></article>)}</div>
-      </section>
-
-      <section className="seller-banner" id="about"><div><span className="eyebrow">ВАШИ ВОЗМОЖНОСТИ</span><h2>Есть что предложить?</h2><p>Разместите объявление и найдите покупателя по всей России.</p></div><button><Plus size={18}/> Подать объявление</button></section>
-      <footer><a className="brand footer-brand" href="#"><span className="brand-mark"><Compass size={21}/></span><span>АвтоНавигатор<small>Объявления по всей России</small></span></a><span>© 2026 АвтоНавигатор</span><div><a href="#about">О проекте</a><a href="#about">Помощь</a><a href="#about">Правила</a></div></footer>
-    </main>
-  );
+ const [query,setQuery]=useState(""); const [city,setCity]=useState("Вся Россия"); const [limit,setLimit]=useState("0"); const [sort,setSort]=useState("new"); const [saved,setSaved]=useState<number[]>([]);
+ const results=useMemo(()=>ads.filter(a=>(a.title+" "+a.place).toLowerCase().includes(query.toLowerCase())&&(city==="Вся Россия"||a.place===city)&&(limit==="0"||a.price<=Number(limit))).sort((a,b)=>sort==="cheap"?a.price-b.price:sort==="expensive"?b.price-a.price:b.year-a.year),[query,city,limit,sort]);
+ return <main>
+ <header className="topbar"><a className="brand" href="#"><span className="brand-mark"><Compass size={23}/></span><span>АвтоНавигатор<small>ТВОЙ АВТОМОБИЛЬ. ТВОЙ ВЫБОР.</small></span></a><nav><a href="#catalog">Каталог</a><a href="#about">Преимущества</a><a href="#sell">Продать авто</a></nav><div className="header-actions"><button className="icon-button" onClick={()=>setSaved([])} aria-label="Избранное"><Heart/></button><button className="profile"><UserRound size={17}/> Войти</button><button className="post-button" onClick={()=>document.getElementById("sell")?.scrollIntoView({behavior:"smooth"})}><Plus size={18}/> Разместить объявление</button></div></header>
+ <section className="hero"><div className="hero-copy"><span className="eyebrow">ПЛАТФОРМА АВТОМОБИЛЬНЫХ ОБЪЯВЛЕНИЙ</span><h1>Ваш следующий<br/><em>автомобиль</em> начинается здесь</h1><p>Находите интересные предложения, сравнивайте варианты и выбирайте уверенно.</p><div className="hero-stats"><div><b>12 500+</b><span>объявлений</span></div><div><b>850+</b><span>автосалонов</span></div><div><b>РФ</b><span>вся страна</span></div></div></div><div className="hero-image"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1400&q=90" alt="Спортивный автомобиль"/></div></section>
+ <section className="search-card"><div className="section-heading"><div><span className="eyebrow">УМНЫЙ ПОИСК</span><h2>Подберите автомобиль</h2></div><SlidersHorizontal/></div><div className="search-panel"><label><Search/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Марка, модель или ключевое слово"/></label><label><MapPin/><select value={city} onChange={e=>setCity(e.target.value)}><option>Вся Россия</option><option>Москва</option><option>Санкт-Петербург</option><option>Казань</option><option>Екатеринбург</option><option>Новосибирск</option></select></label><label><select value={limit} onChange={e=>setLimit(e.target.value)}><option value="0">Любая цена</option><option value="3000000">До 3 млн ₽</option><option value="5000000">До 5 млн ₽</option><option value="8000000">До 8 млн ₽</option></select></label><button onClick={()=>document.getElementById("catalog")?.scrollIntoView({behavior:"smooth"})}>Найти авто <ArrowRight/></button></div><div className="quick-links">Популярное: {["BMW","Mercedes","Toyota","Porsche"].map(x=><button key={x} onClick={()=>setQuery(x)}>{x}</button>)}</div></section>
+ <section className="section ads-section" id="catalog"><div className="section-heading"><div><span className="eyebrow">АКТУАЛЬНЫЕ ПРЕДЛОЖЕНИЯ</span><h2>Автомобили в продаже</h2><p>Подборка интересных предложений со всей России</p></div><label className="sort-control">Сортировка <select value={sort} onChange={e=>setSort(e.target.value)}><option value="new">Сначала новые</option><option value="cheap">Сначала дешевле</option><option value="expensive">Сначала дороже</option></select></label></div><div className="ads-grid">{results.map(a=><article className="ad-card" key={a.id}><div className="ad-image"><img src={a.image} alt={a.title}/><button aria-label="В избранное" onClick={()=>setSaved(s=>s.includes(a.id)?s.filter(x=>x!==a.id):[...s,a.id])} className={saved.includes(a.id)?"saved":""}><Heart fill={saved.includes(a.id)?"currentColor":"none"}/></button></div><div className="ad-info"><span className="ad-category">{a.year} год · {a.place}</span><h3>{a.title}</h3><strong>{rub(a.price)}</strong><p><Gauge size={14}/>{a.km} км <Fuel size={14}/>{a.fuel} <CalendarDays size={14}/>{a.year}</p><button className="details">Подробнее <ArrowRight size={15}/></button></div></article>)}</div>{results.length===0&&<div className="empty">Ничего не найдено. Измените параметры поиска.</div>}<div className="catalog-foot">Показано {results.length} из {ads.length} демонстрационных объявлений</div></section>
+ <section className="seller-banner" id="sell"><div><span className="eyebrow">ЕСТЬ АВТОМОБИЛЬ НА ПРОДАЖУ?</span><h2>Пусть ваш автомобиль найдёт нового владельца</h2><p>Разместите объявление и расскажите о своём автомобиле покупателям.</p></div><button><Plus/> Подать объявление</button></section>
+ <section className="about" id="about"><span className="eyebrow">ПОЧЕМУ АВТОНАВИГАТОР</span><h2>Выбирайте уверенно</h2><p>Удобный поиск · Предложения из разных городов · Избранные автомобили</p></section>
+ <footer><a className="brand footer-brand" href="#"><span className="brand-mark"><Compass size={21}/></span><span>АвтоНавигатор<small>ТВОЙ АВТОМОБИЛЬ. ТВОЙ ВЫБОР.</small></span></a><span>© 2026 АвтоНавигатор</span><div><a href="#about">О проекте</a><a href="#sell">Помощь</a><a href="#catalog">Каталог</a></div></footer>
+ </main>;
 }
